@@ -48,7 +48,8 @@ import {
   TemplateRef,
   ViewChild,
   ElementRef,
-  HostBinding
+  HostBinding,
+  ChangeDetectionStrategy
 } from "@angular/core";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
@@ -64,11 +65,12 @@ export const VALIDATOR: any = {
 };
 
 @Component({
-    selector: "query-builder",
-    templateUrl: "./query-builder.component.html",
-    styleUrls: ["./query-builder.component.scss"],
-    providers: [CONTROL_VALUE_ACCESSOR, VALIDATOR],
-    standalone: false
+  selector: "query-builder",
+  templateUrl: "./query-builder.component.html",
+  styleUrls: ["./query-builder.component.scss"],
+  providers: [CONTROL_VALUE_ACCESSOR, VALIDATOR],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class QueryBuilderComponent implements OnChanges, ControlValueAccessor, Validator {
   public fields: Field[];

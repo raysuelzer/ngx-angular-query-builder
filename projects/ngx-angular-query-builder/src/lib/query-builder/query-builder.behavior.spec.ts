@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 import { FormsModule } from "@angular/forms";
 import { NgxAngularQueryBuilderModule } from "../ngx-angular-query-builder.module";
@@ -6,6 +6,7 @@ import { QueryBuilderConfig, RuleSet } from "./query-builder.interfaces";
 
 @Component({
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <query-builder [(ngModel)]="query" [config]="config" [allowRuleset]="allowRuleset">
       <ng-container *queryInput="let rule; type: 'string'">
