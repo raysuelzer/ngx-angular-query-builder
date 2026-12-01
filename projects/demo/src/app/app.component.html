@@ -68,24 +68,16 @@
       <button type="button" mat-icon-button color="primary" (click)="addRule()">
         <mat-icon>add</mat-icon>
       </button>
-      <button
-        type="button"
-        mat-icon-button
-        color="primary"
-        *ngIf="addRuleSet"
-        (click)="addRuleSet()"
-      >
-        <mat-icon>add_circle_outline</mat-icon>
-      </button>
-      <button
-        type="button"
-        mat-icon-button
-        color="accent"
-        *ngIf="removeRuleSet"
-        (click)="removeRuleSet()"
-      >
-        <mat-icon>remove_circle_outline</mat-icon>
-      </button>
+      @if (addRuleSet) {
+        <button type="button" mat-icon-button color="primary" (click)="addRuleSet()">
+          <mat-icon>add_circle_outline</mat-icon>
+        </button>
+      }
+      @if (removeRuleSet) {
+        <button type="button" mat-icon-button color="accent" (click)="removeRuleSet()">
+          <mat-icon>remove_circle_outline</mat-icon>
+        </button>
+      }
     </ng-container>
     <ng-container *queryArrowIcon>
       <mat-icon ngClass="mat-arrow-icon">chevron_right</mat-icon>
@@ -96,14 +88,12 @@
       </button>
     </ng-container>
     <ng-container *querySwitchGroup="let ruleset; let onChange = onChange">
-      <mat-radio-group
-        *ngIf="ruleset"
-        [(ngModel)]="ruleset.condition"
-        (ngModelChange)="onChange($event)"
-      >
-        <mat-radio-button [style.padding.px]="10" value="and">And</mat-radio-button>
-        <mat-radio-button [style.padding.px]="10" value="or">Or</mat-radio-button>
-      </mat-radio-group>
+      @if (ruleset) {
+        <mat-radio-group [(ngModel)]="ruleset.condition" (ngModelChange)="onChange($event)">
+          <mat-radio-button [style.padding.px]="10" value="and">And</mat-radio-button>
+          <mat-radio-button [style.padding.px]="10" value="or">Or</mat-radio-button>
+        </mat-radio-group>
+      }
     </ng-container>
     <ng-container *queryEntity="let rule; let entities = entities; let onChange = onChange">
       <mat-form-field [appearance]="appearance" subscriptSizing="dynamic">
@@ -112,9 +102,11 @@
           (ngModelChange)="onChange($event, rule)"
           [hideSingleSelectionIndicator]="true"
         >
-          <mat-option *ngFor="let entity of entities" [value]="entity.value">
-            {{ entity.name }}
-          </mat-option>
+          @for (entity of entities; track entity) {
+            <mat-option [value]="entity.value">
+              {{ entity.name }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </ng-container>
@@ -132,9 +124,11 @@
           (ngModelChange)="onChange($event, rule)"
           [hideSingleSelectionIndicator]="true"
         >
-          <mat-option *ngFor="let field of getFields(rule.entity)" [value]="field.value">
-            {{ field.name }}
-          </mat-option>
+          @for (field of getFields(rule.entity); track field) {
+            <mat-option [value]="field.value">
+              {{ field.name }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </ng-container>
@@ -145,9 +139,11 @@
           (ngModelChange)="onChange(rule)"
           [hideSingleSelectionIndicator]="true"
         >
-          <mat-option *ngFor="let value of operators" [value]="value">
-            {{ value }}
-          </mat-option>
+          @for (value of operators; track value) {
+            <mat-option [value]="value">
+              {{ value }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </ng-container>
@@ -169,9 +165,11 @@
           (ngModelChange)="onChange()"
           [hideSingleSelectionIndicator]="true"
         >
-          <mat-option *ngFor="let opt of options" [value]="opt.value">
-            {{ opt.name }}
-          </mat-option>
+          @for (opt of options; track opt) {
+            <mat-option [value]="opt.value">
+              {{ opt.name }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </ng-container>
@@ -197,9 +195,11 @@
           (ngModelChange)="onChange()"
           [hideSingleSelectionIndicator]="true"
         >
-          <mat-option *ngFor="let opt of options" [value]="opt.value">
-            {{ opt.name }}
-          </mat-option>
+          @for (opt of options; track opt) {
+            <mat-option [value]="opt.value">
+              {{ opt.name }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </ng-container>
