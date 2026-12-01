@@ -53,3 +53,10 @@
 ### 18.0.0
 
 - Support angular 18 Thank you to mperezd
+
+### 19.0.0
+
+- Angular 19 support
+- Components and directives are explicitly marked `standalone: false` (still used via `NgxAngularQueryBuilderModule`; no API changes)
+- Added `@angular/forms` to peerDependencies
+- Fixed unit test using removed `async` testing helper (now `waitForAsync`)
