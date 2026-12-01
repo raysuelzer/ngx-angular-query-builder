@@ -60,3 +60,8 @@
 - Components and directives are explicitly marked `standalone: false` (still used via `NgxAngularQueryBuilderModule`; no API changes)
 - Added `@angular/forms` to peerDependencies
 - Fixed unit test using removed `async` testing helper (now `waitForAsync`)
+
+### 20.0.0
+
+- Angular 20 support
+- peerDependencies updated to `^20.0.0`
