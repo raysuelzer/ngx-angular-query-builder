@@ -33,6 +33,7 @@ Use the following versions depending upon your angular version
 - Angular 19 - Versions 19.x.x
 - Angular 20 - Versions 20.x.x
 - Angular 21 - Versions 21.x.x
+- Angular 22 - Versions 22.x.x
 
 # Examples
 

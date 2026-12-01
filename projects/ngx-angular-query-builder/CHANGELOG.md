@@ -73,3 +73,9 @@
 - Templates migrated to built-in control flow (`@if` / `@for`); no behavior changes
 - npm package README now shows the project README instead of the Angular CLI placeholder
 - Added rendered behavior tests (add/remove rules and rulesets, custom input templates)
+
+### 22.0.0
+
+- Angular 22 support (requires Node 22.22+ / 24.15+ to build)
+- peerDependencies updated to `^22.0.0`
+- `QueryBuilderComponent` explicitly uses `ChangeDetectionStrategy.Eager` to keep pre-22 behavior now that Angular defaults to OnPush
