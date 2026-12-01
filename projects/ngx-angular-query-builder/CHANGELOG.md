@@ -65,3 +65,11 @@
 
 - Angular 20 support
 - peerDependencies updated to `^20.0.0`
+
+### 21.0.0
+
+- Angular 21 support
+- peerDependencies updated to `^21.0.0`
+- Templates migrated to built-in control flow (`@if` / `@for`); no behavior changes
+- npm package README now shows the project README instead of the Angular CLI placeholder
+- Added rendered behavior tests (add/remove rules and rulesets, custom input templates)
